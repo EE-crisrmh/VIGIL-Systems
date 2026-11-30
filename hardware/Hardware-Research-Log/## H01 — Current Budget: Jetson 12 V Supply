@@ -1,55 +1,91 @@
 # VIGIL System — Hardware Research Log
 
-## H01 — Jetson 12 V Power Input
+## H01 — Current Budget: Jetson 12 V Supply
 
-**Last updated:** 2026-11-29
-**Owner:** Howard
-**Status:** Open — voltage checked; load verification pending
+- **Last updated:** 2026-11-29
+- **Owner:** Howard
+- **Status:** Open — input-voltage compatibility checked;
+  current budget and bench verification pending.
 
 ### Question
 
-Can the FCHUB 12 V output power the Jetson Orin Nano Super
-Developer Kit and its attached peripherals?
+Can the Matek FCHUB-12S V2's 12 V, 4 A output support the
+Jetson Orin Nano Super Developer Kit and its attached peripherals,
+while remaining within cable and connector ratings?
 
 ### Sources
 
-- NVIDIA Carrier Board Specification, v1.3, December 20. 2024  
-  - DC input voltage: Printed page 3: DC input voltage range
-  - Printed page 26, Section 3.8: DC power jack specifications
+1. NVIDIA Jetson Orin Nano Developer Kit Carrier Board Specification,
+   SP-11324-001 v1.3, December 20, 2024.
+   - Printed page 3: DC input-voltage range.
+   - Printed page 26, Section 3.8: DC power jack specifications.
+
+2. [Matek FCHUB-12S V2 official specifications](https://www.mateksys.com/?portfolio=fchub-12s)
+   - 12 V BEC output voltage, current rating and input-voltage conditions.
 
 ### Findings
 
 | Item | Documented specification |
 | --- | --- |
-| DC input voltage | 9–20 V |
-| Mating plug | 5.5 mm OD × 2.5 mm ID |
+| Developer Kit DC input voltage | 9–20 V |
+| Mating plug dimensions | 5.5 mm OD × 2.5 mm ID |
 | Barrel length | 9.5 mm |
 | Polarity | Center positive |
-| Jack current limit, Section 3.8 | 3.5 A |
-| FCHUB 12 V output rating | 4 A continuous |
-| Nominal available output power at 12 V | 48 W |
+| DC jack current rating, NVIDIA Section 3.8 | 3.5 A |
+| FCHUB 12 V BEC continuous output rating | 4 A |
+| FCHUB nominal continuous output power at 12 V | 48 W, calculated as 12 V × 4 A |
+| FCHUB 12 V regulation condition | Battery input must be at least 12 V; below this, output follows input voltage |
 
-### Current Conclusion
+### Interpretation
 
-The proposed 12 V supply is within the documented input-voltage
-range. Full power compatibility has not yet been verified.
-
-### Open Items
-
-- [ ] Determine total input demand, including USB peripherals.
-- [ ] Verify cable and mating-plug ratings.
-- [ ] Verify startup and load peaks.
-- [ ] Compare total demand against the FCHUB supply capability.
-
-### Decision
-
-Retain the proposed 12 V supply arrangement pending load verification.
-
+- The proposed 12 V supply is within the Developer Kit's
+  documented input-voltage range.
+- The FCHUB's 4 A rating is its supply capability.
+- The DC jack's 3.5 A rating is a connector limit.
+- Neither rating represents the Jetson's actual current demand.
+- The complete power path must remain within all applicable
+  ratings, with suitable operating margin.
 
 ### Load Budget — In Progress
 
-| Load | Supply | Peak demand | Status |
+| Load | Supply at load | Peak current at listed supply (A) | Status |
 | --- | --- | --- | --- |
-| Jetson Developer Kit, fan and storage — excluding external USB loads | 12 V | TBD | To verify |
-| RPLIDAR A1 + USB adapter | USB 5 V from Jetson | TBD | To verify |
-| PureThermal board + FLIR Lepton | USB 5 V from Jetson | TBD | To verify |
+| Jetson Developer Kit, fan and storage, excluding external USB loads | 12 V input | TBD | To verify |
+| RPLIDAR A1 + USB adapter | USB 5 V from Jetson | TBD | Adapter and demand to verify |
+| PureThermal board + FLIR Lepton | USB 5 V from Jetson | TBD | Board version and demand to verify |
+| Complete Jetson subsystem | 12 V input | TBD | Total to calculate and measure |
+
+### Calculation Method
+
+Convert load current to power using:
+
+Power (W) = Voltage (V) × Current (A)
+
+Include carrier-board conversion losses when referring USB loads
+back to the 12 V input. Do not directly add currents from different
+voltage rails.
+
+If the complete subsystem is measured at the DC input with all
+peripherals connected, their consumption is already included.
+Do not add it again.
+
+### Current Conclusion
+
+Voltage compatibility is supported by the documentation.
+The FCHUB's ability to supply the complete subsystem has not
+yet been verified.
+
+### Open Items
+
+- [ ] Confirm the USB adapter and PureThermal board versions.
+- [ ] Determine operating and peak demand for each listed load.
+- [ ] Calculate total 12 V input demand, including conversion losses.
+- [ ] Verify cable and mating-plug ratings, polarity and dimensions.
+- [ ] Check startup and full-load behavior over the intended battery-voltage range.
+- [ ] Compare the results against the 4 A BEC rating, 3.5 A jack rating and cable limits.
+
+### Proposed Decision
+
+Retain the proposed FCHUB 12 V supply arrangement for evaluation.
+Final acceptance is pending completion of the current budget
+and bench verification.
