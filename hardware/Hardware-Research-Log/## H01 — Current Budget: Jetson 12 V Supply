@@ -4,88 +4,117 @@
 
 - **Last updated:** 2026-11-29
 - **Owner:** Howard
-- **Status:** Open — input-voltage compatibility checked;
-  current budget and bench verification pending.
+- **Status:** Open — voltage compatibility checked; configuration selection, current budget and bench verification pending.
 
 ### Question
 
-Can the Matek FCHUB-12S V2's 12 V, 4 A output support the
-Jetson Orin Nano Super Developer Kit and its attached peripherals,
-while remaining within cable and connector ratings?
+Can the Matek FCHUB-12S V2's regular 12 V output power the complete Jetson subsystem within the supply, connector and cable ratings?
 
-### Sources
+### Verified Specifications
 
-1. NVIDIA Jetson Orin Nano Developer Kit Carrier Board Specification,
-   SP-11324-001 v1.3, December 20, 2024.
-   - Printed page 3: DC input-voltage range.
-   - Printed page 26, Section 3.8: DC power jack specifications.
+| Item | Documented specification | Source |
+| --- | --- | --- |
+| Jetson DC input | 9–20 V | [1], printed p.3 |
+| Mating plug | 5.5 mm OD × 2.5 mm ID; 9.5 mm barrel; center positive | [1], Section 3.8 |
+| Jetson DC jack rating | 3.5 A | [1], Section 3.8 |
+| FCHUB regular 12V output | 4 A continuous; nominally 48 W at 12 V | [2] |
+| FCHUB 12 V regulation | Input ≥12 V; below 12 V, output follows input | [2] |
+| FCHUB 12VSW output | 2 A continuous; separate from regular 12V output | [2] |
 
-2. [Matek FCHUB-12S V2 official specifications](https://www.mateksys.com/?portfolio=fchub-12s)
-   - 12 V BEC output voltage, current rating and input-voltage conditions.
+These ratings describe supply capability and component limits, not actual subsystem consumption.
 
-### Findings
+### Configuration Questions and Proposals
 
-| Item | Documented specification |
-| --- | --- |
-| Developer Kit DC input voltage | 9–20 V |
-| Mating plug dimensions | 5.5 mm OD × 2.5 mm ID |
-| Barrel length | 9.5 mm |
-| Polarity | Center positive |
-| DC jack current rating, NVIDIA Section 3.8 | 3.5 A |
-| FCHUB 12 V BEC continuous output rating | 4 A |
-| FCHUB nominal continuous output power at 12 V | 48 W, calculated as 12 V × 4 A |
-| FCHUB 12 V regulation condition | Battery input must be at least 12 V; below this, output follows input voltage |
+These proposals define an initial test configuration. They are not final selections or evidence of successful integration.
 
-### Interpretation
+#### Q1 — Which Jetson configuration should we use?
 
-- The proposed 12 V supply is within the Developer Kit's
-  documented input-voltage range.
-- The FCHUB's 4 A rating is its supply capability.
-- The DC jack's 3.5 A rating is a connector limit.
-- Neither rating represents the Jetson's actual current demand.
-- The complete power path must remain within all applicable
-  ratings, with suitable operating margin.
+**Proposal:** Retain the NVIDIA Orin Nano Super Developer Kit, 8 GB.
+
+**Rationale:** Maintains the selected computing platform. NVIDIA documents USB-A ports and microSD/NVMe support. [3]
+
+#### Q2 — Which power mode should we start with?
+
+**Proposal:** Start initial integration testing in 15 W mode.
+
+**Rationale:** NVIDIA supports 15 W and 25 W modes. Start with the lower module power budget and evaluate application performance before increasing it. The mode value is not total DC-input demand. [4]
+
+#### Q3 — Which cooling assembly should we use?
+
+**Proposal:** Retain the supplied heatsink and fan.
+
+**Rationale:** Uses the Developer Kit's documented cooling assembly. Thermal performance after installation in the drone remains to be tested. [5]
+
+#### Q4 — Which storage should we use?
+
+**Proposal:** SanDisk Extreme 128 GB UHS-I microSD for initial bring-up.
+
+**Rationale:** Meets NVIDIA's recommendation of a 64 GB or larger UHS-I card. Reassess storage if application capacity or logging performance requires NVMe. Record the exact card SKU before purchase. [6], [7]
+
+#### Q5 — Which RPLIDAR USB adapter should we use?
+
+**Proposal:** Use the A1M8 Development Kit with its supplied SLAMTEC USB adapter and matched communication cable.
+
+**Rationale:** SLAMTEC documents this arrangement for power and UART-to-USB communication. Record the actual scanner and adapter revisions before applying electrical specifications. [8]
+
+#### Q6 — Which thermal-camera interface board should we use?
+
+**Proposal:** PureThermal 3 + FLIR Lepton 3.5, connected to a Jetson USB-A host port using a USB-A–to–USB-C data cable.
+
+**Rationale:** PT3 documents Lepton 3.x support, USB power and Linux UVC operation. This avoids developing a direct Lepton SPI interface. Jetson software integration remains to be tested. [9]
 
 ### Load Budget — In Progress
 
-| Load | Supply at load | Peak current at listed supply (A) | Status |
+| Load | Supply at load | Peak current (A) | Pending work |
 | --- | --- | --- | --- |
-| Jetson Developer Kit, fan and storage, excluding external USB loads | 12 V input | TBD | To verify |
-| RPLIDAR A1 + USB adapter | USB 5 V from Jetson | TBD | Adapter and demand to verify |
-| PureThermal board + FLIR Lepton | USB 5 V from Jetson | TBD | Board version and demand to verify |
-| Complete Jetson subsystem | 12 V input | TBD | Total to calculate and measure |
+| Jetson Developer Kit, including onboard devices, fan and storage; excluding external USB loads | 12 V DC input | TBD | Finalize configuration and verify demand |
+| RPLIDAR A1 + supplied USB adapter | USB 5 V from Jetson | TBD | Confirm revisions; verify scanner, motor and adapter demand |
+| PureThermal 3 + Lepton 3.5, proposed | USB 5 V from Jetson | TBD | Confirm selection; verify combined demand, including shutter events |
+| **Complete subsystem — total of the above** | **12 V DC input** | **TBD** | Calculate and measure |
 
-### Calculation Method
+**Budget note:** Refer USB loads to the DC input using power and conversion losses. A complete DC-input measurement already includes connected peripherals.
 
-Convert load current to power using:
+### Decision and Next Actions
 
-Power (W) = Voltage (V) × Current (A)
+Retain the regular FCHUB 12V output → Jetson DC input arrangement for evaluation.
 
-Include carrier-board conversion losses when referring USB loads
-back to the 12 V input. Do not directly add currents from different
-voltage rails.
+Voltage compatibility is supported. Complete-subsystem current capacity remains unverified.
 
-If the complete subsystem is measured at the DC input with all
-peripherals connected, their consumption is already included.
-Do not add it again.
+- [ ] Finalize the proposed configuration and record exact hardware revisions.
+- [ ] Determine operating, startup and peak demand.
+- [ ] Verify Jetson USB power limits and peripheral allocation.
+- [ ] Calculate total DC-input demand, including conversion losses.
+- [ ] Verify cable and mating-plug ratings, dimensions and polarity.
+- [ ] Test startup and full-load behavior across the intended battery-voltage range.
+- [ ] Compare results with the 4 A BEC, 3.5 A jack and cable/plug limits, allowing operating margin.
 
-### Current Conclusion
+### Sources
 
-Voltage compatibility is supported by the documentation.
-The FCHUB's ability to supply the complete subsystem has not
-yet been verified.
+1. NVIDIA Carrier Board Specification, **SP-11324-001 v1.3**, December 20, 2024.
+   - Printed p.3: DC input-voltage range.
+   - Printed p.26, Section 3.8: DC jack specifications.
 
-### Open Items (Last Update 11/29/2026)
+2. [Matek FCHUB-12S V2 specifications](https://www.mateksys.com/?portfolio=fchub-12s)
+   - Regular 12V and 12VSW ratings; input-voltage conditions.
 
-- [ ] Confirm the USB adapter and PureThermal board versions.
-- [ ] Determine operating and peak demand for each listed load.
-- [ ] Calculate total 12 V input demand, including conversion losses.
-- [ ] Verify cable and mating-plug ratings, polarity and dimensions.
-- [ ] Check startup and full-load behavior over the intended battery-voltage range.
-- [ ] Compare the results against the 4 A BEC rating, 3.5 A jack rating and cable limits.
+3. [NVIDIA Developer Kit specifications](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson/back-to-school/)
+   - Module, interfaces and storage support.
 
-### Proposed Decision
+4. [NVIDIA JetPack 6.2 release notes](https://docs.nvidia.com/jetson/jetpack/6.2/release-notes/index.html)
+   - Supported Super configuration power modes.
 
-Retain the proposed FCHUB 12 V supply arrangement for evaluation.
-Final acceptance is pending completion of the current budget
-and bench verification.
+5. [NVIDIA Developer Kit hardware description](https://developer.nvidia.com/blog/develop-ai-powered-robots-smart-vision-systems-and-more-with-nvidia-jetson-orin-nano-developer-kit/)
+   - Supplied heatsink and fan.
+
+6. [NVIDIA Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/quick_start.html)
+   - Storage requirements.
+
+7. [SanDisk Extreme microSD datasheet](https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/memory-cards/extreme-uhs-i-microsd/data-sheet-extreme-uhs-i-microsd-190mbps.pdf)
+   - Card capacity, interface and speed classes.
+
+8. [SLAMTEC A1M8 Development Kit User Manual, revision 2.2](https://wiki.slamtec.com/download/attachments/83066883/LM108_SLAMTEC_rplidarkit_usermaunal_A1M8_v2.2_en.pdf?api=v2&modificationDate=1677816296298&version=1)
+   - Printed pp.3–6: kit contents and USB adapter.
+
+9. [PureThermal 3 datasheet, revision 2](https://groupgets-files.s3.amazonaws.com/PT3/PT3%20Datasheet%20Rev2%20Oct%202022.pdf)
+   - pp.1–2: compatibility and interfaces.
+   - p.3: power consumption with Lepton installed.
