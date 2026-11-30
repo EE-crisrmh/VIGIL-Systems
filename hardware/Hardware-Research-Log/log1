@@ -1,1 +1,44 @@
+# VIGIL System — Hardware Research Log
 
+## H01 — Jetson 12 V Power Input
+
+**Last updated:** 2026-11-29
+**Owner:** Howard
+**Status:** Open — voltage checked; load verification pending
+
+### Question
+
+Can the FCHUB 12 V output power the Jetson Orin Nano Super
+Developer Kit and its attached peripherals?
+
+### Sources
+
+- NVIDIA Carrier Board Specification, v1.3, December 20. 2024  
+  - DC input voltage: Printed page 3: DC input voltage range
+  - Printed page 26, Section 3.8: DC power jack specifications
+
+### Findings
+
+| Item | Documented specification |
+| --- | --- |
+| DC input voltage | 9–20 V |
+| Mating plug | 5.5 mm OD × 2.5 mm ID |
+| Barrel length | 9.5 mm |
+| Polarity | Center positive |
+| Jack current limit, Section 3.8 | 3.5 A |
+
+### Current Conclusion
+
+The proposed 12 V supply is within the documented input-voltage
+range. Full power compatibility has not yet been verified.
+
+### Open Items
+
+- [ ] Determine total input demand, including USB peripherals.
+- [ ] Verify cable and mating-plug ratings.
+- [ ] Verify startup and load peaks.
+- [ ] Compare total demand against the FCHUB supply capability.
+
+### Decision
+
+Retain the proposed 12 V supply arrangement pending load verification.
