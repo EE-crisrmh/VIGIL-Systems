@@ -75,7 +75,7 @@ Voltage compatibility is supported by the documentation.
 The FCHUB's ability to supply the complete subsystem has not
 yet been verified.
 
-### Open Items
+### Open Items (Last Update 11/29/2026)
 
 - [ ] Confirm the USB adapter and PureThermal board versions.
 - [ ] Determine operating and peak demand for each listed load.
