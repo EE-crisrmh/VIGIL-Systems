@@ -26,6 +26,8 @@ Developer Kit and its attached peripherals?
 | Barrel length | 9.5 mm |
 | Polarity | Center positive |
 | Jack current limit, Section 3.8 | 3.5 A |
+| FCHUB 12 V output rating | 4 A continuous |
+| Nominal available output power at 12 V | 48 W |
 
 ### Current Conclusion
 
