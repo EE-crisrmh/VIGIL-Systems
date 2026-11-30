@@ -44,3 +44,12 @@ range. Full power compatibility has not yet been verified.
 ### Decision
 
 Retain the proposed 12 V supply arrangement pending load verification.
+
+
+### Load Budget — In Progress
+
+| Load | Supply | Peak demand | Status |
+| --- | --- | --- | --- |
+| Jetson Developer Kit, fan and storage — excluding external USB loads | 12 V | TBD | To verify |
+| RPLIDAR A1 + USB adapter | USB 5 V from Jetson | TBD | To verify |
+| PureThermal board + FLIR Lepton | USB 5 V from Jetson | TBD | To verify |
