@@ -1,0 +1,18 @@
+### FCHUB-to-Pixhawk Power Cable
+
+**Design decision:** Retain the Matek FCHUB-12S V2 and use a custom
+cable to the Pixhawk 6C Mini POWER1 port.
+
+**Proposed arrangement:** A 6-pin JST-GH pigtail at the Pixhawk end,
+with the six wires soldered to the corresponding FCHUB pads.
+Pins 1–2 provide power, pins 3–4 carry analog sensing signals,
+and pins 5–6 provide ground.
+
+**Status:** Preliminary pin mapping documented.
+
+**Remaining work:**
+- Verify current- and voltage-sense electrical compatibility.
+- Finalize cable length, wire gauge and connector parts.
+- Confirm pin orientation and test continuity, polarity and output
+  voltages before connecting the Pixhawk.
+- Configure and calibrate voltage/current sensing in PX4.
