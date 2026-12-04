@@ -16,3 +16,28 @@ and pins 5–6 provide ground.
 - Confirm pin orientation and test continuity, polarity and output
   voltages before connecting the Pixhawk.
 - Configure and calibrate voltage/current sensing in PX4.
+
+### Proposed POWER1 Cable Options
+
+| Item | Option A | Option B |
+| --- | --- | --- |
+| Finished cable length | 10 cm | 15 cm |
+| Pixhawk connector | 6-pin JST-GH, 1.25 mm | 6-pin JST-GH, 1.25 mm |
+| Proposed conductors | Six 26 AWG stranded copper wires | Six 26 AWG stranded copper wires |
+| FCHUB termination | Solder to the mapped pads | Solder to the mapped pads |
+| Selection basis | Suitable if the routing reaches without tension | Additional routing flexibility |
+| Status | Pending load, voltage-drop and installation checks | Pending load, voltage-drop and installation checks |
+
+
+### POWER1 Cable Load Budget
+
+| Load powered through Pixhawk | Supply | Documented current / Status |
+| --- | --- | --- |
+| Pixhawk 6C Mini | FCHUB 5.1 V via POWER1 | Board consumption to verify |
+| Holybro H-Flow | Pixhawk CAN-port 5 V | 100 mA rating listed in the certificate for DroneCAN-Flow_RC02. Revision and peak demand to verify |
+| RC receiver | Pixhawk 5 V | Exact model and current demand pending |
+| Total POWER1 input current | FCHUB 5.1 V | TBD |
+
+**Cable candidates:** 10 cm and 15 cm, using six 26 AWG stranded
+copper conductors. Final acceptance is pending the current budget,
+connector-loading and voltage-drop checks.
