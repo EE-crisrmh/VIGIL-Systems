@@ -129,22 +129,10 @@ in development.
 
 ## repo layout
 
-- `hardware/old-hardware-stack/`: custom flight controller v1.0, dropped after failed bring-up (kicad, bom, gerbers, assembly)
 - `mechanical/`: cad
 - `simulation/`: px4 sitl and ros 2 simulation, test data
 - `software/`: companion computer code
 - `docs/`: design documents
-
----
-
-## team
-
-- cris r. martinez hernandez: systems engineer
-- howard sin: hardware engineer
-- abraham chen: ml / software engineer
-- frank ma: mechanical, power and structures engineer
-
-contact: cris0105mh@gmail.com
 
 ---
 
